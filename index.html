@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault: AES-256 Guardian</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- CryptoJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+    <crypto-header></crypto-header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-3xl mx-auto bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+            <div class="p-8">
+
+                <h1 class="text-3xl font-bold mb-6 text-center">
+                    <i data-feather="shield" class="inline mr-2"></i>
+                    AES-256 Encryption Tool
+                </h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+                    <!-- ENCRYPT -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h2 class="text-xl font-semibold mb-4 flex items-center">
+                            <i data-feather="lock" class="mr-2"></i> Encrypt
+                        </h2>
+
+                        <label class="block mb-1">Secret Key</label>
+                        <input id="encryptKey" type="password" class="input-box" placeholder="Enter key">
+
+                        <label class="block mt-3 mb-1">Text to Encrypt</label>
+                        <textarea id="encryptText" class="input-box" rows="4"></textarea>
+
+                        <button onclick="encryptText()" class="btn-purple mt-4">
+                            Encrypt
+                        </button>
+                    </div>
+
+                    <!-- DECRYPT -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h2 class="text-xl font-semibold mb-4 flex items-center">
+                            <i data-feather="unlock" class="mr-2"></i> Decrypt
+                        </h2>
+
+                        <label class="block mb-1">Secret Key</label>
+                        <input id="decryptKey" type="password" class="input-box" placeholder="Enter key">
+
+                        <label class="block mt-3 mb-1">Text to Decrypt</label>
+                        <textarea id="decryptText" class="input-box" rows="4"></textarea>
+
+                        <button onclick="decryptText()" class="btn-indigo mt-4">
+                            Decrypt
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- RESULT -->
+                <div class="bg-gray-700 p-6 rounded-lg">
+                    <h2 class="text-xl font-semibold mb-4 flex items-center">
+                        <i data-feather="file-text" class="mr-2"></i> Result
+                    </h2>
+
+                    <textarea id="resultText" rows="4" readonly class="input-box"></textarea>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <crypto-footer></crypto-footer>
+
+    <!-- Components -->
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+
+    <script>
+        feather.replace();
+    </script>
+
+</body>
+</html>
